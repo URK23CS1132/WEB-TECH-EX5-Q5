@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake Shop</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      text-align: center;
+    }
+    .header {
+      background: #b71c1c;
+      color: white;
+      padding: 15px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .cakes {
+      display: flex;
+      justify-content: center;
+      margin: 20px;
+      gap: 20px;
+    }
+    .cakes img {
+      width: 150px;
+      height: 120px;
+      border-radius: 10px;
+    }
+    .order-box {
+      background: white;
+      padding: 20px;
+      width: 400px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 15px;
+      background: #007bff;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .bill {
+      margin-top: 15px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">CAKE SHOP</div>
+
+  <div class="cakes">
+    <div> <img src="german_black_forest_cake_500gm_1__1.jpg" alt=""> <p>Rainbow Cake – Rs. 300</p> </div>
+    <div> <img src="german_black_forest_cake_500gm_1__1.jpg" alt=""> <p>Chocolate Cake – Rs. 200</p> </div>
+    <div> <img src="german_black_forest_cake_500gm_1__1.jpg" alt=""> <p>Red Velvet Cake – Rs. 250</p> </div>
+    <div> <img src="german_black_forest_cake_500gm_1__1.jpg" alt=""> <p>Black Forest Cake – Rs. 350</p> </div>
+  </div>
+
+  <div class="order-box">
+    <h2>Order Cake</h2>
+    <input type="number" id="rainbow" placeholder="Rainbow Cake (Quantity)">
+    <input type="number" id="chocolate" placeholder="Chocolate Cake (Quantity)">
+    <input type="number" id="redvelvet" placeholder="Red Velvet Cake (Quantity)">
+    <input type="number" id="blackforest" placeholder="Black Forest Cake (Quantity)">
+    <br>
+    <button onclick="calculateBill()">Place Order</button>
+    <div class="bill" id="bill">Total Price: Rs. 0</div>
+  </div>
+
+  <script>
+    function calculateBill() {
+      let rainbow = document.getElementById("rainbow").value || 0;
+      let chocolate = document.getElementById("chocolate").value || 0;
+      let redvelvet = document.getElementById("redvelvet").value || 0;
+      let blackforest = document.getElementById("blackforest").value || 0;
+
+      let total = (rainbow * 300) + (chocolate * 200) + (redvelvet * 250) + (blackforest * 350);
+      document.getElementById("bill").innerText = "Total Price: Rs. " + total;
+    }
+  </script>
+</body>
+</html>
